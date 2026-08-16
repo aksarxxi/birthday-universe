@@ -24,6 +24,16 @@ export function MediaFrame({
 }: MediaFrameProps) {
   const [errored, setErrored] = useState(false)
 
+  const basePath = process.env.NODE_ENV === 'production' ? '/birthday-universe' : ''
+
+  const mediaSrc = src.startsWith('/media/')
+    ? `${basePath}${src}`
+    : src
+
+  const videoSrc = video?.startsWith('/media/')
+    ? `${basePath}${video}`
+    : video
+
   if (errored) {
     return (
       <div
@@ -66,8 +76,8 @@ export function MediaFrame({
         )}
       >
         <video
-          src={video}
-          poster={src}
+          src={videoSrc}
+          poster={mediaSrc}
           controls
           playsInline
           preload="metadata"
@@ -94,7 +104,7 @@ export function MediaFrame({
       )}
     >
       <img
-        src={src || '/placeholder.svg'}
+        src={mediaSrc || '/placeholder.svg'}
         alt={alt}
         loading="lazy"
         className="h-full w-full object-cover"
