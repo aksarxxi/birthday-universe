@@ -24,15 +24,18 @@ export function MediaFrame({
 }: MediaFrameProps) {
   const [errored, setErrored] = useState(false)
 
-  const basePath = process.env.NODE_ENV === 'production' ? '/birthday-universe' : ''
+  const BASE_PATH =
+  process.env.NODE_ENV === 'production' ? '/birthday-universe' : ''
 
-  const mediaSrc = src.startsWith('/media/')
-    ? `${basePath}${src}`
-    : src
+  function mediaPath(path?: string) {
+    if (!path) return ''
+    if (path.startsWith('/birthday-universe/')) return path
+    if (path.startsWith('/media/')) return `${BASE_PATH}${path}`
+  return path
+}
 
-  const videoSrc = video?.startsWith('/media/')
-    ? `${basePath}${video}`
-    : video
+  const mediaSrc = mediaPath(src)
+  const videoSrc = mediaPath(video)
 
   if (errored) {
     return (
