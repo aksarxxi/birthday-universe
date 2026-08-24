@@ -10,31 +10,52 @@ export function MusicControl({ visible }: { visible: boolean }) {
   const [available, setAvailable] = useState(true)
   const [playing, setPlaying] = useState(false)
 
+  const BASE_PATH =
+    process.env.NODE_ENV === 'production' ? '/birthday-universe' : ''
+
+  const musicSrc = `${BASE_PATH}${birthdayContent.music.src}`
+
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
+
     const handleError = () => setAvailable(false)
+
     audio.addEventListener('error', handleError)
+
     return () => audio.removeEventListener('error', handleError)
   }, [])
 
   if (!available) return null
 
-  function toggle() {
+  async function toggle() {
     const audio = audioRef.current
     if (!audio) return
+
     if (playing) {
       audio.pause()
       setPlaying(false)
-    } else {
-      audio.play().catch(() => setAvailable(false))
+      return
+    }
+
+    try {
+      await audio.play()
       setPlaying(true)
+    } catch (error) {
+      console.error('Music could not be played:', error)
+      setAvailable(false)
     }
   }
 
   return (
     <>
-      <audio ref={audioRef} src={birthdayContent.music.src} loop preload="none" />
+      <audio
+        ref={audioRef}
+        src={musicSrc}
+        loop
+        preload="none"
+      />
+
       <motion.button
         type="button"
         onClick={toggle}
