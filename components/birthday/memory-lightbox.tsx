@@ -56,8 +56,8 @@ export function MemoryLightbox({ photos, index, onClose, onNavigate }: MemoryLig
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
-          >
+            className="absolute right-4 top-4 z-[70] flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+            >
             <X className="h-4 w-4" />
           </button>
 
@@ -68,10 +68,11 @@ export function MemoryLightbox({ photos, index, onClose, onNavigate }: MemoryLig
               onNavigate((index - 1 + photos.length) % photos.length)
             }}
             aria-label="Previous memory"
-            className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 sm:left-6"
+            className="absolute left-32 top-1/2 z-[70] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 sm:left-36"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
+
           <button
             type="button"
             onClick={(e) => {
@@ -79,7 +80,7 @@ export function MemoryLightbox({ photos, index, onClose, onNavigate }: MemoryLig
               onNavigate((index + 1) % photos.length)
             }}
             aria-label="Next memory"
-            className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 sm:right-6"
+            className="absolute right-32 top-1/2 z-[70] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-gold/40 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 sm:right-36"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

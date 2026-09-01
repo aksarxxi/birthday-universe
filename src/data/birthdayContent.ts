@@ -206,7 +206,7 @@ export const birthdayContent = {
       title: "How you make ordinary moments special",
       shortText: "Nothing feels boring when you're there.",
       fullMessage:
-        "A grocery run, a car ride, a slow Sunday — somehow you make all of it feel like something worth remembering.",
+        "Bunking college just to sit beside you in the bus, eating snacks at lulu Market, and getting tired together at Town Hall - ordinary moments that became some of my most romantic memories, simply because they were with you.",
     },
     {
       title: "The person you're becoming",

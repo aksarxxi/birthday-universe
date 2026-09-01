@@ -36,7 +36,7 @@ export function FloatingNav({ visible }: { visible: boolean }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0.6 }}
       aria-label="Section navigation"
-      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 sm:right-6 sm:flex"
+      className="fixed right-4 top-1/2 z-[60] hidden -translate-y-1/2 flex-col items-end gap-4 sm:right-6 sm:flex"
     >
       {birthdayContent.nav.map((item) => (
         <a
